@@ -26,4 +26,7 @@ public class EstudanteService {
     public void deleteById(Long id){
         repository.deleteById(id);
     }
+    public EstudanteModel findById(Long id){
+        return repository.findById(id).orElseThrow(() -> new RuntimeException("Id Não Encontrado"));
+    }
 }
